@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+.m2
+target
+tmp
+uploads
+logs
+*.log
+.env

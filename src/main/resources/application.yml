@@ -1,0 +1,108 @@
+spring:
+  application:
+    name: xuanops-oncall
+  profiles:
+    default: prod
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          timeout: ${DASHSCOPE_TIMEOUT_MS:180000}
+      retry:
+        max-attempts: 3
+        backoff:
+          initial-interval: 2s
+          multiplier: 2
+          max-interval: 10s
+    mcp:
+      client:
+        enabled: ${MCP_ENABLED:false}
+        name: xuanops-mcp-client
+        version: 1.0.0
+        request-timeout: 60s
+        type: ASYNC
+        sse:
+          connections:
+            operations:
+              url: ${MCP_SERVER_URL:}
+              sse-endpoint: ${MCP_SSE_ENDPOINT:}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:5MB}
+      max-request-size: ${MAX_REQUEST_SIZE:6MB}
+
+server:
+  port: ${SERVER_PORT:9900}
+  shutdown: graceful
+  forward-headers-strategy: framework
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+xuanops:
+  ai:
+    enabled: ${AI_ENABLED:true}
+
+file:
+  upload:
+    path: ${UPLOAD_PATH:./uploads}
+    allowed-extensions: txt,md
+
+milvus:
+  enabled: ${MILVUS_ENABLED:false}
+  host: ${MILVUS_HOST:localhost}
+  port: ${MILVUS_PORT:19530}
+  username: ${MILVUS_USERNAME:}
+  password: ${MILVUS_PASSWORD:}
+  database: ${MILVUS_DATABASE:default}
+  timeout: ${MILVUS_TIMEOUT_MS:10000}
+
+dashscope:
+  api:
+    key: ${DASHSCOPE_API_KEY:}
+  embedding:
+    model: ${DASHSCOPE_EMBEDDING_MODEL:text-embedding-v4}
+
+document:
+  chunk:
+    max-size: 800
+    overlap: 100
+
+rag:
+  enabled: ${RAG_ENABLED:true}
+  top-k: ${RAG_TOP_K:3}
+  model: ${DASHSCOPE_CHAT_MODEL:qwen3-max}
+  retrieval:
+    candidate-multiplier: 3
+    max-candidates: 30
+    vector-weight: 0.68
+    lexical-weight: 0.32
+    diversity-penalty: 0.12
+
+conversation:
+  max-window-pairs: 6
+  max-sessions: 1000
+  idle-ttl: 30m
+  cleanup-interval-ms: 300000
+
+agent:
+  executor:
+    core-size: 4
+    max-size: 12
+    queue-capacity: 100
+
+prometheus:
+  enabled: ${PROMETHEUS_ENABLED:false}
+  base-url: ${PROMETHEUS_BASE_URL:}
+  timeout: ${PROMETHEUS_TIMEOUT_SECONDS:10}
+
+info:
+  app:
+    name: XuanOps OnCall
+    version: 1.0.0
+    model-provider: DashScope

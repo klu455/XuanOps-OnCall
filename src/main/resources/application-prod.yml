@@ -1,0 +1,10 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+  ai:
+    dashscope:
+      api-key: ${DASHSCOPE_API_KEY:}
+
+milvus:
+  enabled: ${MILVUS_ENABLED:false}

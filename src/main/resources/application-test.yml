@@ -1,0 +1,27 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  ai:
+    dashscope:
+      api-key: test-key-not-used
+    mcp:
+      client:
+        enabled: false
+
+dashscope:
+  api:
+    key: test-key-not-used
+
+xuanops:
+  ai:
+    enabled: false
+
+rag:
+  enabled: false
+
+milvus:
+  enabled: false
+
+prometheus:
+  enabled: false
