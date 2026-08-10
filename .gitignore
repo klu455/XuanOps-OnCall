@@ -2,6 +2,7 @@ target/
 .m2/
 .env
 tmp/
+output/
 *.hprof
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
